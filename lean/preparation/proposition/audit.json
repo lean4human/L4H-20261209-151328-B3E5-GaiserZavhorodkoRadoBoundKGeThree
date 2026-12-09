@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint n is included because index n minus one maps to n. The empty Fin 0 case is excluded when selecting the least positive endpoint.",
+      "clause": "positive-integer-domain",
+      "conclusion": "A tuple in the Lean interval translates coordinate by coordinate to a tuple in the paper's interval, and each paper tuple has a preimage by subtracting one from every entry.",
+      "definitions": "Adding one to the underlying value of Fin n gives the bijection from the indices 0 through n minus one to the integers 1 through n.",
+      "dependencies": "The representation uses Fin and natural successor arithmetic from Lean and Mathlib. It requires no external theorem to identify the finite interval.",
+      "hypotheses": "The paper works with positive integers. Both equation predicates use the same point map on each coordinate, so positivity and the upper endpoint are enforced for both equations.",
+      "nonvacuity": "At every eligible positive endpoint, zero is a valid Fin index and represents the integer 1. The interval representation therefore has actual admissible points.",
+      "quantifiers": "For each endpoint n, every entry of either solution is a point of the same finite interval, given by an element of Fin n.",
+      "scope_and_credit": "The positive integer and repetition conventions come from Section 1, printed page 1, of Gaiser and Zavhorodko's arXiv v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first covered value k = 3 the sum has three terms and the fourth coordinate is the right-hand side. The k = 2 specialization has its own topic.",
+      "clause": "linear-equation",
+      "conclusion": "The equality requires the sum of the first k represented positive integers to equal the last one. Every solution of that equality in the interval gives an admissible Lean tuple.",
+      "definitions": "The Fin k sum enumerates the first k entries and the index k gives the final entry. Applying pointValue to each entry gives exactly the paper's integer equation.",
+      "dependencies": "The linear equation uses the finite sum over Fin k and the point map into positive integers. Color conditions enter later in the red-solution predicate.",
+      "hypotheses": "The target uses k at least three. The equation predicate accepts any function from Fin (k + 1) to Fin n, which permits repeated values.",
+      "nonvacuity": "At endpoints n at least k, the tuple whose first k entries represent 1 and whose last entry represents k satisfies the uncolored equation.",
+      "quantifiers": "The predicate evaluates an arbitrary tuple with k plus one entries. The red-solution predicate later existentially quantifies over all such tuples in the interval.",
+      "scope_and_credit": "Gaiser and Zavhorodko define L_k in Section 1. The restriction k at least three applies to this topic's copy of Open Problem 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ell = 2 the predicate has two summands and a third denominator on the right. The point map also excludes a zero denominator at every admissible endpoint.",
+      "clause": "unit-fraction-equation",
+      "conclusion": "Equality of the rational expressions is equivalent to equality of the paper's unit-fraction sum for the represented positive integers.",
+      "definitions": "The Fin ell sum gives the reciprocals of the first ell entries, and the reciprocal of coordinate ell is the right-hand side. All divisions use exact rationals.",
+      "dependencies": "The definition uses exact rational arithmetic and finite sums in Mathlib. Positivity of pointValue keeps every denominator in the paper's domain of division.",
+      "hypotheses": "Each denominator comes from pointValue and is positive before it is cast to the rationals. The tuple function permits repetitions among the denominators.",
+      "nonvacuity": "If n is at least ell, using ell for the first ell denominators and 1 for the final denominator satisfies the uncolored reciprocal equation.",
+      "quantifiers": "An arbitrary tuple has ell plus one coordinates in the interval. The corresponding blue-solution predicate allows every such tuple as an existential witness.",
+      "scope_and_credit": "The reciprocal equation and permitted repetitions follow Section 1, printed page 1, of the joint paper. The target uses ell at least two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In an all-red coloring only the red disjunct can supply a witness, and in an all-blue coloring only the blue disjunct can supply one, since each tuple has a final coordinate.",
+      "clause": "ordered-color-forcing",
+      "conclusion": "The universal property forces a red L_k witness or a blue U_ell witness in each coloring, preserving the order of the two equations and the disjunction.",
+      "definitions": "True represents Red and false represents Blue. The L_k witness is required to be all true and the U_ell witness all false, each with its own equation.",
+      "dependencies": "Each disjunct uses the point map and its corresponding equation predicate. The only additional structure is the two-element Boolean type.",
+      "hypotheses": "The paper allows arbitrary assignments of the two colors to the interval. Fin n to Bool covers them all, including colorings that use just one color.",
+      "nonvacuity": "Both constant Boolean functions exist at positive endpoints. The arbitrary-color quantifier therefore applies even when all points share a single color.",
+      "quantifiers": "Every function Fin n to Bool is quantified over. The existential tuple in either disjunct can depend on that function, including on its colors at the final coordinate.",
+      "scope_and_credit": "The order-sensitive definition of f(E_1,E_2) is given by Gaiser and Zavhorodko in the introduction, printed page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-endpoint guard excludes n = 0. The definition's fallback value 0 concerns pairs with no positive forcing endpoint, which Theorem 2.6 rules out throughout the target's domain.",
+      "clause": "least-positive-forcing-endpoint",
+      "conclusion": "On every pair of arities used by the target, the definition evaluates to the paper's least positive forcing endpoint.",
+      "definitions": "Nat.find applied to the existence witness returns the least endpoint satisfying both positivity and the precise ordered coloring property.",
+      "dependencies": "Leastness is implemented by classical case analysis and Nat.find. Theorem 2.6 justifies correspondence on the domain as a mathematical result in the source paper.",
+      "hypotheses": "Theorem 2.6 establishes existence for k and ell at least two. The target's k at least three and ell at least ell₀ at least two satisfy both hypotheses.",
+      "nonvacuity": "Theorem 2.6 supplies a positive forcing endpoint for every quantified pair, so a target proof must bound the actual Rado number at each such pair.",
+      "quantifiers": "For each input pair of arities, the definition searches the positive natural endpoints satisfying the universal coloring property and selects the least one when the set is inhabited.",
+      "scope_and_credit": "The least-positive-endpoint definition appears on printed page 2. The authors establish existence in Theorem 2.6, a result proved in the cited preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inclusive ell₀ ≤ ell guard covers the threshold itself. The question permits raising that threshold, which accommodates finite small-ell values such as f(L_3,U_2) = 12.",
+      "clause": "fixed-k-eventual-upper-bound",
+      "conclusion": "The Lean inequality states the affirmative upper bound requested by Open Problem 5.1 for this slice. It allows equality at the upper endpoint.",
+      "definitions": "The number on the left is the least positive forcing endpoint. The right side is the natural product of k plus one and ell, as in the printed question.",
+      "dependencies": "The target uses the Rado-number definition and natural-number ordering and multiplication. Corollary 4.3 and Theorem 4.4 supply weaker bounds as context for the requested improvement.",
+      "hypotheses": "The target keeps exactly the intended k at least three slice of the paper's k at least two question. Any eventual threshold can be increased to at least two.",
+      "nonvacuity": "The k domain contains 3 and every chosen natural threshold has infinitely many admissible ell. Theorem 2.6 guarantees a positive forcing number on this whole tail.",
+      "quantifiers": "The universal quantifier over k comes first, followed by its admissibility guard and the existential threshold. The inner universal quantifier ranges over all ell at or above that threshold.",
+      "scope_and_credit": "Gaiser and Zavhorodko pose Open Problem 5.1 on page 16. This entry covers k at least three. The k = 2 specialization and Open Problem 5.2 each have their own topic.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cb6733335d9ed8de921e8e178a7148fadc6dd82db95a171f31acd1ad3ecabaf2",
+  "repository": "lean4human/L4H-20261209-151328-B3E5-GaiserZavhorodkoRadoBoundKGeThree",
+  "reviewer_operation": "site-review-ma3VlYMSB8LAeimvHrL5a1mstkiWBlquBN8w4S9h9qM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the positive interval, both equations including repetitions, the ordered red-or-blue coloring condition, the least positive forcing endpoint, and the complete eventual inequality for each fixed k at least three. Section 1 of arXiv:2612.02949v1 gives the definitions and Theorem 2.6 supplies endpoint existence throughout the arity domain. Section 5, page 16, lines 981–982 gives the universal fixed-k question for k at least two. Raising a threshold to at least two retains the same eventual assertion. The k = 2 specialization has a separate topic, and lines 987–988 give the separately indexed Open Problem 5.2. Corollary 4.3 and Theorem 4.4 give weaker eventual bounds for the covered k values.",
+  "source_digest": "0b0c2f3191cd30a9ee580ad1a378ef64ee427caf1b9046e6ff6ee54284e0b831",
+  "target_id": "proposition"
+}

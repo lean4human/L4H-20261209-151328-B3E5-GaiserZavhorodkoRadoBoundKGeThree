@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The equations use positive integers and variables are not required to be distinct.",
+      "id": "positive-integer-domain",
+      "lean_fragment": "def GaiserZavhorodkoRado_pointValue (n : ℕ) (x : Fin n) : ℕ := x.1 + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "L_k is x₁ + ··· + x_k = x_{k+1}",
+      "id": "linear-equation",
+      "lean_fragment": "def GaiserZavhorodkoRado_lEquation (k n : ℕ) (xs : Fin (k + 1) → Fin n) : Prop :=\n  (∑ i : Fin k,\n      GaiserZavhorodkoRado_pointValue n (xs ⟨i.1, Nat.lt_succ_of_lt i.2⟩)) =\n    GaiserZavhorodkoRado_pointValue n (xs ⟨k, Nat.lt_succ_self k⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U_ℓ is 1/x₁ + ··· + 1/x_ℓ = 1/x_{ℓ+1}",
+      "id": "unit-fraction-equation",
+      "lean_fragment": "def GaiserZavhorodkoRado_uEquation (ell n : ℕ) (xs : Fin (ell + 1) → Fin n) : Prop :=\n  (∑ i : Fin ell,\n      (1 : ℚ) /\n        (GaiserZavhorodkoRado_pointValue n\n          (xs ⟨i.1, Nat.lt_succ_of_lt i.2⟩) : ℚ)) =\n    (1 : ℚ) /\n      (GaiserZavhorodkoRado_pointValue n (xs ⟨ell, Nat.lt_succ_self ell⟩) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every red-blue coloring of {1,…,n} has a red solution to L_k or a blue solution to U_ℓ.",
+      "id": "ordered-color-forcing",
+      "lean_fragment": "def GaiserZavhorodkoRado_redLkSolution\n    (k n : ℕ) (color : Fin n → Bool) : Prop :=\n  ∃ xs : Fin (k + 1) → Fin n,\n    GaiserZavhorodkoRado_lEquation k n xs ∧ ∀ i, color (xs i) = true\n\n/-- A blue monochromatic `U_ell` solution in a two-coloring of `[1,n]`. -/\ndef GaiserZavhorodkoRado_blueUellSolution\n    (ell n : ℕ) (color : Fin n → Bool) : Prop :=\n  ∃ xs : Fin (ell + 1) → Fin n,\n    GaiserZavhorodkoRado_uEquation ell n xs ∧ ∀ i, color (xs i) = false\n\n/-- Every red-blue coloring of `[1,n]` has a red `L_k` or blue `U_ell` solution. -/\ndef GaiserZavhorodkoRado_offDiagonalRadoProperty\n    (k ell n : ℕ) : Prop :=\n  ∀ color : Fin n → Bool,\n    GaiserZavhorodkoRado_redLkSolution k n color ∨\n      GaiserZavhorodkoRado_blueUellSolution ell n color",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f(L_k,U_ℓ) is the least positive n such that every red-blue coloring of {1,…,n} has a red solution to L_k or a blue solution to U_ℓ.",
+      "id": "least-positive-forcing-endpoint",
+      "lean_fragment": "noncomputable def GaiserZavhorodkoRado_offDiagonalRadoNumber\n    (k ell : ℕ) : ℕ := by\n  classical\n  by_cases h : ∃ n : ℕ, 0 < n ∧\n      GaiserZavhorodkoRado_offDiagonalRadoProperty k ell n\n  · exact Nat.find h\n  · exact 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix an integer k ≥ 3. Does there exist an integer ℓ₀ = ℓ₀(k) such that for every integer ℓ ≥ ℓ₀, the off-diagonal Rado number f(L_k, U_ℓ) satisfies f(L_k, U_ℓ) ≤ (k+1)ℓ?",
+      "id": "fixed-k-eventual-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 3 ≤ k →\n    ∃ ell₀ : ℕ, 2 ≤ ell₀ ∧ ∀ ell : ℕ, ell₀ ≤ ell →\n      GaiserZavhorodkoRado_offDiagonalRadoNumber k ell ≤ (k + 1) * ell",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fd2310ca377a3e9db3496788d266d38d617383d3",
+  "reading": {
+    "en": {
+      "contribution": "This entry formalizes the k at least three part of Open Problem 5.1 as an eventual upper bound for the least positive forcing endpoint of the two ordered equations.",
+      "credit": "Collier Gaiser and Mykyta Zavhorodko posed the question in arXiv:2612.02949v1, Section 5, page 16, and proved existence of the underlying numbers in Theorem 2.6.",
+      "motivation": "For fixed k and large ell the paper establishes linear growth bounds. Open Problem 5.1 asks whether the eventual upper bound can have the smaller coefficient k + 1.",
+      "statement": "Fix k ≥ 3. Does there exist ℓ₀ ≥ 2 depending on k such that for every ℓ ≥ ℓ₀, f(L_k,U_ℓ) ≤ (k+1)ℓ? The variables in L_k and U_ℓ may repeat.",
+      "title": "For each fixed k ≥ 3, is f(L_k, U_ℓ) ≤ (k+1)ℓ eventually? (Gaiser–Zavhorodko, Open Problem 5.1)"
+    },
+    "zh": {
+      "contribution": "本条目形式化开放问题 5.1 中 k≥3 的部分，刻画两条指定颜色方程的最小正整数保证端点，并要求该端点满足最终上界。",
+      "credit": "Collier Gaiser 与 Mykyta Zavhorodko 在 arXiv:2612.02949v1 第 5 节第 16 页提出问题 5.1，并在定理 2.6 证明相关 Rado 数存在。",
+      "motivation": "固定 k 后，论文给出了 ℓ 充分大时的线性上界。开放问题 5.1 询问能否把最终上界的系数降到 k+1。",
+      "statement": "固定整数 k≥3。是否存在满足 ℓ₀≥2 且可依赖于 k 的整数 ℓ₀，使每个 ℓ≥ℓ₀ 都满足 f(L_k,U_ℓ)≤(k+1)ℓ？其中 L_k 为 x₁+···+x_k=x_{k+1}，U_ℓ 为 Σ_{i=1}^ℓ 1/x_i=1/x_{ℓ+1}，变量允许重复，f(L_k,U_ℓ) 是使任意 {1,…,n} 的红蓝染色产生红色 L_k 解或蓝色 U_ℓ 解的最小正整数 n。",
+      "title": "对每个固定 k ≥ 3，是否最终有 f(L_k,U_ℓ) ≤ (k+1)ℓ？（Gaiser–Zavhorodko，开放问题 5.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-151328-B3E5-GaiserZavhorodkoRadoBoundKGeThree",
+  "review_scope": {
+    "boundary_cases": "The target includes k = 3 and ell equal to the chosen threshold. A threshold can be increased to 2 to respect the arity domain. Remark 3.4 gives f(L_3,U_2) = 12, above 8, which illustrates why the eventual range matters.",
+    "correspondence": {
+      "conclusion": "Every ell on the selected tail satisfies the inclusive upper bound f(L_k,U_ell) ≤ (k + 1) ell for the chosen k.",
+      "correspondence": "The shift from Fin n to 1 through n preserves all solutions and colorings. Nat.find selects the same least positive endpoint as the paper on the inhabited domain established in Theorem 2.6.",
+      "definitions": "Section 1 defines two ordered equations over positive integers, with repetitions allowed, and the smallest positive forcing endpoint for the prescribed red and blue alternatives.",
+      "hypotheses": "The frozen target fixes k at least three before choosing ell₀ at least two. Its subsequent constraint ell at least ell₀ keeps both arities within the domain of Theorem 2.6.",
+      "reviewer": "site-review-ma3VlYMSB8LAeimvHrL5a1mstkiWBlquBN8w4S9h9qM",
+      "scope": "The reviewed proposition covers k at least three in Open Problem 5.1. Its k = 2 case and the equality question for k > ell ≥ 3 in Open Problem 5.2 have dedicated entries.",
+      "source_statement": "In arXiv:2612.02949v1, Section 5, printed and PDF page 16, Open Problem 5.1 asks whether f(L_k,U_ell) ≤ (k + 1) ell for all sufficiently large ell with k fixed and at least two. This review covers the k at least three slice."
+    },
+    "dependencies": "The frozen Lean input imports Mathlib and defines its own finite colorings and equation predicates. The source correspondence uses Section 1 for the definitions and Theorem 2.6 for existence.",
+    "domains": "k, ell, and the threshold are natural numbers with the stated lower bounds. The endpoint is positive, equation entries are positive integers in its interval, and the reciprocal equalities use rationals.",
+    "nonvacuity": "Every chosen threshold leaves infinitely many ell in scope. Theorem 2.6 ensures the positive witness set is inhabited at every target pair, so the zero fallback cannot supply the bound.",
+    "preparer": "site-publication-fd2310ca377a3e9db3496788d266d38d617383d3",
+    "reviewer": "site-review-ma3VlYMSB8LAeimvHrL5a1mstkiWBlquBN8w4S9h9qM",
+    "source_sha256": "0b0c2f3191cd30a9ee580ad1a378ef64ee427caf1b9046e6ff6ee54284e0b831",
+    "target_digest": "6a1034a6115e1cfb195df42f726446bfd04b681606ecdedb17b62be4bfecaed0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Collier Gaiser",
+      "Mykyta Zavhorodko"
+    ],
+    "locator": "arXiv:2612.02949v1, Section 5, printed and PDF p. 16, Open Problem 5.1, text lines 981–982. This entry covers each fixed k ≥ 3 with a threshold that may depend on k.",
+    "path": "README.md",
+    "prior_credit": "The paper proves existence of f(L_k,U_ℓ) for all k,ℓ≥2 (Theorem 2.6), f(L_k,U_2)=4k for k≥3 (Remark 3.4), f(L_2,U_ℓ)≤4ℓ and f(L_3,U_ℓ)≤9ℓ eventually (Corollary 4.3), and f(L_k,U_ℓ)≤3kℓ for k≥4 and ℓ sufficiently large relative to k (Theorem 4.4). These results do not settle the requested (k+1)ℓ bound. Open Problem 5.2 is a separate question.",
+    "revision": "fd2310ca377a3e9db3496788d266d38d617383d3",
+    "sha256": "0b0c2f3191cd30a9ee580ad1a378ef64ee427caf1b9046e6ff6ee54284e0b831"
+  },
+  "source_digest": "0b0c2f3191cd30a9ee580ad1a378ef64ee427caf1b9046e6ff6ee54284e0b831",
+  "sources": {
+    "README.md": {
+      "sha256": "0b0c2f3191cd30a9ee580ad1a378ef64ee427caf1b9046e6ff6ee54284e0b831"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The integer in `[1,n]` represented by a `Fin n` value. -/\ndef GaiserZavhorodkoRado_pointValue (n : ℕ) (x : Fin n) : ℕ := x.1 + 1\n\n/-- A solution of `L_k`, with variables allowed to repeat. -/\ndef GaiserZavhorodkoRado_lEquation (k n : ℕ) (xs : Fin (k + 1) → Fin n) : Prop :=\n  (∑ i : Fin k,\n      GaiserZavhorodkoRado_pointValue n (xs ⟨i.1, Nat.lt_succ_of_lt i.2⟩)) =\n    GaiserZavhorodkoRado_pointValue n (xs ⟨k, Nat.lt_succ_self k⟩)\n\n/-- A solution of `U_ell`, with variables allowed to repeat. -/\ndef GaiserZavhorodkoRado_uEquation (ell n : ℕ) (xs : Fin (ell + 1) → Fin n) : Prop :=\n  (∑ i : Fin ell,\n      (1 : ℚ) /\n        (GaiserZavhorodkoRado_pointValue n\n          (xs ⟨i.1, Nat.lt_succ_of_lt i.2⟩) : ℚ)) =\n    (1 : ℚ) /\n      (GaiserZavhorodkoRado_pointValue n (xs ⟨ell, Nat.lt_succ_self ell⟩) : ℚ)\n\n/-- A red monochromatic `L_k` solution in a two-coloring of `[1,n]`. -/\ndef GaiserZavhorodkoRado_redLkSolution\n    (k n : ℕ) (color : Fin n → Bool) : Prop :=\n  ∃ xs : Fin (k + 1) → Fin n,\n    GaiserZavhorodkoRado_lEquation k n xs ∧ ∀ i, color (xs i) = true\n\n/-- A blue monochromatic `U_ell` solution in a two-coloring of `[1,n]`. -/\ndef GaiserZavhorodkoRado_blueUellSolution\n    (ell n : ℕ) (color : Fin n → Bool) : Prop :=\n  ∃ xs : Fin (ell + 1) → Fin n,\n    GaiserZavhorodkoRado_uEquation ell n xs ∧ ∀ i, color (xs i) = false\n\n/-- Every red-blue coloring of `[1,n]` has a red `L_k` or blue `U_ell` solution. -/\ndef GaiserZavhorodkoRado_offDiagonalRadoProperty\n    (k ell n : ℕ) : Prop :=\n  ∀ color : Fin n → Bool,\n    GaiserZavhorodkoRado_redLkSolution k n color ∨\n      GaiserZavhorodkoRado_blueUellSolution ell n color\n\n/-- The least positive `n` with the off-diagonal Rado property, when it exists. -/\nnoncomputable def GaiserZavhorodkoRado_offDiagonalRadoNumber\n    (k ell : ℕ) : ℕ := by\n  classical\n  by_cases h : ∃ n : ℕ, 0 < n ∧\n      GaiserZavhorodkoRado_offDiagonalRadoProperty k ell n\n  · exact Nat.find h\n  · exact 0\n\n/-- Gaiser--Zavhorodko, Open Problem 5.1 with the requested fixed-`k` scope. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 3 ≤ k →\n    ∃ ell₀ : ℕ, 2 ≤ ell₀ ∧ ∀ ell : ℕ, ell₀ ≤ ell →\n      GaiserZavhorodkoRado_offDiagonalRadoNumber k ell ≤ (k + 1) * ell\n",
+    "state": "preparing",
+    "target_digest": "6a1034a6115e1cfb195df42f726446bfd04b681606ecdedb17b62be4bfecaed0"
+  },
+  "target_id": "proposition"
+}
