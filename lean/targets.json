@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-151328-B3E5-GaiserZavhorodkoRadoBoundKGeThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix k ≥ 3. Does there exist ℓ₀ ≥ 2 depending on k such that for every ℓ ≥ ℓ₀, f(L_k,U_ℓ) ≤ (k+1)ℓ? The variables in L_k and U_ℓ may repeat.",
+          "title": "For each fixed k ≥ 3, is f(L_k, U_ℓ) ≤ (k+1)ℓ eventually? (Gaiser–Zavhorodko, Open Problem 5.1)",
+          "value": "The target asks for a linear eventual bound with coefficient k+1 for each fixed k≥3, refining the paper’s proved eventual bounds while keeping the original off-diagonal Rado-number object."
+        },
+        "zh": {
+          "statement": "固定整数 k≥3。是否存在满足 ℓ₀≥2 且可依赖于 k 的整数 ℓ₀，使每个 ℓ≥ℓ₀ 都满足 f(L_k,U_ℓ)≤(k+1)ℓ？其中 L_k 为 x₁+···+x_k=x_{k+1}，U_ℓ 为 Σ_{i=1}^ℓ 1/x_i=1/x_{ℓ+1}，变量允许重复，f(L_k,U_ℓ) 是使任意 {1,…,n} 的红蓝染色产生红色 L_k 解或蓝色 U_ℓ 解的最小正整数 n。",
+          "title": "对每个固定 k ≥ 3，是否最终有 f(L_k,U_ℓ) ≤ (k+1)ℓ？（Gaiser–Zavhorodko，开放问题 5.1）",
+          "value": "目标询问每个固定 k≥3 是否存在系数为 k+1 的最终线性上界，沿用原文的非对角 Rado 数对象并区别于论文已证明的其他子问。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Collier Gaiser",
+          "Mykyta Zavhorodko"
+        ],
+        "locator": "arXiv:2612.02949v1, Section 5, printed and PDF p. 16, Open Problem 5.1, text lines 981–982. This entry covers each fixed k ≥ 3 with a threshold that may depend on k.",
+        "path": "README.md",
+        "prior_credit": "The paper proves existence of f(L_k,U_ℓ) for all k,ℓ≥2 (Theorem 2.6), f(L_k,U_2)=4k for k≥3 (Remark 3.4), f(L_2,U_ℓ)≤4ℓ and f(L_3,U_ℓ)≤9ℓ eventually (Corollary 4.3), and f(L_k,U_ℓ)≤3kℓ for k≥4 and ℓ sufficiently large relative to k (Theorem 4.4). These results do not settle the requested (k+1)ℓ bound. Open Problem 5.2 is a separate question.",
+        "revision": "fd2310ca377a3e9db3496788d266d38d617383d3",
+        "sha256": "0b0c2f3191cd30a9ee580ad1a378ef64ee427caf1b9046e6ff6ee54284e0b831"
+      },
+      "state": "preparing",
+      "target_digest": "6a1034a6115e1cfb195df42f726446bfd04b681606ecdedb17b62be4bfecaed0"
+    }
+  }
 }
