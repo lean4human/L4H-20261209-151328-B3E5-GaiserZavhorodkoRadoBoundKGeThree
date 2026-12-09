@@ -24,6 +24,30 @@
           "value": "目标询问每个固定 k≥3 是否存在系数为 k+1 的最终线性上界，沿用原文的非对角 Rado 数对象并区别于论文已证明的其他子问。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes k = 3 and ell equal to the chosen threshold. A threshold can be increased to 2 to respect the arity domain. Remark 3.4 gives f(L_3,U_2) = 12, above 8, which illustrates why the eventual range matters.",
+        "correspondence": {
+          "conclusion": "Every ell on the selected tail satisfies the inclusive upper bound f(L_k,U_ell) ≤ (k + 1) ell for the chosen k.",
+          "correspondence": "The shift from Fin n to 1 through n preserves all solutions and colorings. Nat.find selects the same least positive endpoint as the paper on the inhabited domain established in Theorem 2.6.",
+          "definitions": "Section 1 defines two ordered equations over positive integers, with repetitions allowed, and the smallest positive forcing endpoint for the prescribed red and blue alternatives.",
+          "hypotheses": "The frozen target fixes k at least three before choosing ell₀ at least two. Its subsequent constraint ell at least ell₀ keeps both arities within the domain of Theorem 2.6.",
+          "reviewer": "site-review-ma3VlYMSB8LAeimvHrL5a1mstkiWBlquBN8w4S9h9qM",
+          "scope": "The reviewed proposition covers k at least three in Open Problem 5.1. Its k = 2 case and the equality question for k > ell ≥ 3 in Open Problem 5.2 have dedicated entries.",
+          "source_statement": "In arXiv:2612.02949v1, Section 5, printed and PDF page 16, Open Problem 5.1 asks whether f(L_k,U_ell) ≤ (k + 1) ell for all sufficiently large ell with k fixed and at least two. This review covers the k at least three slice."
+        },
+        "dependencies": "The frozen Lean input imports Mathlib and defines its own finite colorings and equation predicates. The source correspondence uses Section 1 for the definitions and Theorem 2.6 for existence.",
+        "domains": "k, ell, and the threshold are natural numbers with the stated lower bounds. The endpoint is positive, equation entries are positive integers in its interval, and the reciprocal equalities use rationals.",
+        "evidence": {
+          "audit_sha256": "f385af3f47369957f8a823cce4a292d9fe8495b181a2c25ca5d6db44b2e406f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cb6733335d9ed8de921e8e178a7148fadc6dd82db95a171f31acd1ad3ecabaf2"
+        },
+        "nonvacuity": "Every chosen threshold leaves infinitely many ell in scope. Theorem 2.6 ensures the positive witness set is inhabited at every target pair, so the zero fallback cannot supply the bound.",
+        "preparer": "site-publication-fd2310ca377a3e9db3496788d266d38d617383d3",
+        "reviewer": "site-review-ma3VlYMSB8LAeimvHrL5a1mstkiWBlquBN8w4S9h9qM",
+        "source_sha256": "0b0c2f3191cd30a9ee580ad1a378ef64ee427caf1b9046e6ff6ee54284e0b831",
+        "target_digest": "6a1034a6115e1cfb195df42f726446bfd04b681606ecdedb17b62be4bfecaed0"
+      },
       "source": {
         "authors": [
           "Collier Gaiser",
@@ -35,7 +59,7 @@
         "revision": "fd2310ca377a3e9db3496788d266d38d617383d3",
         "sha256": "0b0c2f3191cd30a9ee580ad1a378ef64ee427caf1b9046e6ff6ee54284e0b831"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6a1034a6115e1cfb195df42f726446bfd04b681606ecdedb17b62be4bfecaed0"
     }
   }
